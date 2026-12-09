@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "theme": "system",
   "packages": [
     "npm:@narumitw/pi-usage",
@@ -8,13 +8,16 @@
     "https://github.com/ayghri/i-have-adhd",
     "npm:@estebanforge/pi-antigravity-bridge"
   ],
+  "npmCommand": [
+    "bun-as-npm"
+  ],
   "showHardwareCursor": true,
   "fullscreenWheelScrollLines": "auto",
   "hideThinkingBlock": true,
   "enableInstallTelemetry": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.6",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.20.1"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.0",
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.21.4"
   },
   "defaultTools": [
     "+codemode"
