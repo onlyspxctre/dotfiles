@@ -4,8 +4,6 @@
 	signingkey = ~/.ssh/id_ed25519.pub
 [commit]
 	gpgsign = true
-[safe]
-	directory = *
 [gpg]
 	format = ssh
 [credential]
