@@ -1,7 +1,4 @@
 local terminal = "footclient"
--- local terminal = "ghostty +new-window"
-local terminal_daemon = "foot -s"
-local quickattach = "footclient -e tmux a -d || tmux new -d"
 local menu = "rofi -show run"
 local drun = "rofi -show drun"
 local grim = "grim -g \"$(slurp)\" - | swappy -f -"
