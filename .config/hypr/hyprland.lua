@@ -35,7 +35,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 -----------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP EDITOR VISUAL")
     -- hl.exec_cmd(terminal_daemon)
     hl.exec_cmd("waybar &")
     hl.exec_cmd("swaybg -i ~/Pictures/Backgrounds/monterey.jpg -m fill")
