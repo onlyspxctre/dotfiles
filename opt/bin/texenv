@@ -1,21 +1,22 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 pdfopen() {
-    TARGET=$( find . -type f -name "*.pdf" | rofi -dmenu -no-custom -p "Open:")
-
-    if [ ! -z $TARGET ]; then
-        zathura $TARGET
-    else
-        echo "No PDFs in cwd found! Exiting..."
-    fi
+    local target
+    target=$(find . -type f -name '*.pdf' | rofi -dmenu -no-custom -p 'Open:') || return
+    [[ -n $target ]] && zathura "$target"
 }
 
 texmake() {
-    TARGET=$(find . -type f -name "*.tex")
-    latexmk -pdf -cd $TARGET -interaction=nonstopmode
-    latexmk -cd -c $TARGET
+    local -a targets
+    mapfile -d '' -t targets < <(find . -type f -name '*.tex' -print0)
+    if (( ! ${#targets[@]} )); then
+        echo 'No TeX files found.' >&2
+        return 1
+    fi
+
+    latexmk -pdf -cd -interaction=nonstopmode "${targets[@]}" &&
+        latexmk -cd -c "${targets[@]}"
 }
 
-export -f pdfopen
-export -f texmake
-bash --rcfile <(echo 'source ~/.bashrc;export PS1="<texenv> ${PS1}";')
+export -f pdfopen texmake
+exec bash --rcfile <(echo 'source ~/.bashrc; PS1="<texenv> $PS1"') -i
