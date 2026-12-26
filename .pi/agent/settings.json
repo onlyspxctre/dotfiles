@@ -6,7 +6,7 @@
     "git:git@github.com:onlyspxctre/pi-vim-immaculate.git",
     "npm:@estebanforge/pi-antigravity-bridge"
   ],
-  "showHardwareCursor": true,
+  "showHardwareCursor": false,
   "fullscreenWheelScrollLines": "auto",
   "hideThinkingBlock": true,
   "enableInstallTelemetry": false,
@@ -23,5 +23,6 @@
       "maxRetries": 0
     }
   },
-  "radiusIntroShown": true
+  "radiusIntroShown": true,
+  "fullscreenScrollbar": "hidden"
 }
