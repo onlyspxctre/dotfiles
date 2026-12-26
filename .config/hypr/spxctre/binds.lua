@@ -3,7 +3,7 @@ local menu = "rofi -show run"
 local drun = "rofi -show drun"
 local grim = "grim -g \"$(slurp)\" - | swappy -f -"
 
-battery_saver = false
+local battery_saver = false
 keyboard = true
 
 local mod = "SUPER"
@@ -47,31 +47,13 @@ end, { locked = true })
 
 hl.bind(mod .. " + SHIFT + F9", function()
     battery_saver = not battery_saver
-    if battery_saver then
-        hl.notification.create({ text = "Battery Saver: ON", duration = 2000 })
-    else
-        hl.notification.create({ text = "Battery Saver: OFF", duration = 2000 })
-        hl.exec_cmd("hyprctl reload")
-        return
-    end
-
     hl.config({
-        general = {
-            gaps_in = 0,
-            gaps_out = 0,
-        },
-        animations = {
-            enabled = false,
-        },
-        decoration = {
-            shadow = {
-                enabled = false,
-            },
-            blur = {
-                enabled = false,
-            },
-            rounding = 0,
-        },
+        animations = { enabled = not battery_saver },
+        decoration = { blur = { enabled = not battery_saver } },
+    })
+    hl.notification.create({
+        text = "Battery Saver: " .. (battery_saver and "ON" or "OFF"),
+        duration = 2000,
     })
 end)
 
