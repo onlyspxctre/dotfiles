@@ -11,7 +11,6 @@
   "hideThinkingBlock": true,
   "enableInstallTelemetry": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
     "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.24.1"
   },
   "defaultTools": [
