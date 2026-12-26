@@ -25,87 +25,43 @@ tooltip {
   border-color: @overlay;
 }
 
-#workspaces button, #tags button {
+#workspaces button {
   padding: 4px;
   color: @muted;
   border-radius: 10px;
-  /* color: @highlightMed; */
-  /* margin-right: 5px; */
 }
 
 #workspaces button.empty {
     color: @overlay;
 }
 
-#tags button.occupied {
-	color: @muted;
-}
-
-#tags button {
-    color: @overlay;
-}
-
-#workspaces button.active, #workspaces button.focused, #tags button.focused {
+#workspaces button.active, #workspaces button.focused {
   color: @rose;
 }
 
-#workspaces button.urgent, #tags button.urgent {
+#workspaces button.urgent {
   color: @base;
   background: @pine;
 }
 
-#workspaces button:hover, #tags button:hover {
+#workspaces button:hover {
   background: @highlightLow;
   color: @text;
 }
 
-#custom-power_profile,
-#custom-weather,
 #window,
 #clock,
 #battery,
 #pulseaudio,
 #network,
-#bluetooth,
-#temperature,
 #workspaces,
-#tags,
-#windowcount,
-#tray,
-#memory,
-#backlight {
+#windowcount {
   padding: 0px 10px;
   margin: 3px 0px;
   border-radius: 10px;
 }
 
-#memory {
-  color: @foam;
-  border-radius: 10px 10px 10px 10px;
-}
-
-#temperature {
-  color: @rose;
-  border-radius: 10px 10px 10px 10px;
-  border-right: 0px;
-}
-
-#temperature.critical {
-  color: @love;
-}
-
-#backlight {
-  color: @text;
-  border-radius: 10px 10px 10px 10px;
-  margin-right: 10px;
-}
-
-#tray {
-  border-radius: 10px;
-  margin-right: 10px;
-}
-
-#workspaces, #tags {
+#workspaces {
   background: @transparent-bg;
   opacity: 0.4;
   border-radius: 10px;
@@ -113,22 +69,10 @@ tooltip {
   margin-right: 0px;
   padding-left: 0px;
   padding-right: 0px;
-  /* padding-right: 0px; */
-  /* padding-left: 5px; */
-}
-
-#custom-power_profile {
-  color: @foam;
-  border-left: 0px;
-  border-right: 0px;
 }
 
 #window {
-  border-radius: 10px;
   padding: 0px 5px;
-  /* padding-left: 4px; */
-  /* margin-left: 60px; */
-  /* margin-right: 60px; */
 }
 
 window#waybar.empty #window {
@@ -141,55 +85,17 @@ window#waybar.empty #window {
 
 #clock {
   color: @gold;
-  border-radius: 10px;
   margin-right: 5px;
 }
 
 #network {
   color: @love;
-  border-radius: 10px 10px 10px 10px;
-}
-
-#bluetooth {
-  color: @gold;
-  border-radius: 10px 10px 10px 10px;
-  border-right: 0px;
-  /* margin-right: 10px; */
 }
 
 #pulseaudio {
   color: @iris;
-  border-radius: 10px;
-  /* border-left: 0px; */
-}
-
-#pulseaudio.microphone {
-  color: #c4a7e7;
-  border-left: 0px;
-  border-right: 0px;
-  border-radius: 0px 10px 10px 0px;
-  margin-right: 10px;
 }
 
 #battery {
   color: @foam;
-  border-radius: 10px;
-  /* margin-right: 10px; */
-}
-
-#custom-weather {
-  border-radius: 0px 10px 10px 0px;
-  /* border-right: 0px; */
-  margin-left: 0px;
-}
-
-#custom-spotify {
-  min-width: 140px;
-  /* overflow: hidden; */
-  /* text-overflow: ellipsis; */
-  padding: 0 10px;
-  color: @foam;
-  padding: 0px 10px;
-  margin: 3px 0px;
-  margin-top: 10px;
 }

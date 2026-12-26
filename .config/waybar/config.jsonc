@@ -5,26 +5,12 @@
   "exclusive": true,
   "passthrough": false,
   "gtk-layer-shell": true,
-  // "height": 15,
-  "margin-top": 0,
-  "margin-left": 0,
-  "margin-right": 0,
-  "margin-bottom": 0,
   "spacing": 4,
   "ipc": true,
   "modules-left": ["hyprland/workspaces", "hyprland/windowcount"],
   "modules-center": ["hyprland/window"],
-  "modules-right": [
-    "network",
-    // "bluetooth",
-    // "temperature",
-    // "memory",
-    "battery",
-    "pulseaudio",
-    "clock"
-    // "backlight",
-    // "tray"
-  ],
+  "modules-right": ["network", "battery", "pulseaudio", "clock"],
+
   "hyprland/window": {
     "format": "{}",
     "icon": true,
@@ -32,20 +18,7 @@
     "max-length": 80
   },
   "hyprland/windowcount": {
-      "format": "[{}]"
-  },
-   "dwl/tags": {
-          "num-tags": 9,
-          "tag-labels": [ "一", "二", "三", "四", "五", "六", "七", "八", "九" ],
-          "disable-click": false
-  },
-  "dwl/window": {
-      "format": "{title}",
-      "icon": true
-  },
-  "dwl/window#2": {
-      "format": "{layout}",
-      "icon": false
+    "format": "[{}]"
   },
   "hyprland/workspaces": {
     "on-click": "activate",
@@ -68,28 +41,6 @@
     "show-special": true
   },
 
-  "tray": {
-    "icon-size": 18,
-    "spacing": 10
-  },
-
-  "clock": {
-      // "interval": 60,
-      // "format": "{%H:%M}",
-      // "max-length": 25
-  },
-
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "{icon} {percent}%",
-    "format-icons": ["", "", ""],
-    "on-click": "~/.config/waybar/scripts/cycleWall.sh",
-    "on-click-right": "~/.config/rofi/bin/selectBG",
-    "on-scroll-up": "brightnessctl set 1%+",
-    "on-scroll-down": "brightnessctl set 1%-",
-    "min-length": 6
-  },
-
   "battery": {
     "states": {
       "good": 95,
@@ -107,11 +58,10 @@
     "format": "{icon} {volume}%",
     "tooltip": false,
     "format-muted": " Muted",
-    "on-click": "pamixer -t",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol",
-    "on-scroll-up": "pamixer -i 5",
-    "on-scroll-down": "pamixer -d 5",
-    "scroll-step": 5,
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
     "format-icons": {
       "headphone": "",
       "hands-free": "",
@@ -123,69 +73,12 @@
     }
   },
 
-  "pulseaudio#microphone": {
-    "format": "{format_source}",
-    "format-source": " {volume}%",
-    "format-source-muted": " Muted",
-    "on-click": "pamixer --default-source -t",
-    "on-scroll-up": "pamixer --default-source -i 5",
-    "on-scroll-down": "pamixer --default-source -d 5",
-    "scroll-step": 5
-  },
-
-  "memory": {
-    "interval": 30,
-    "format": " {}%",
-    "max-length": 10,
-    "tooltip": true,
-    "tooltip-format": "Memory - {used:0.1f}GB used",
-    "on-click": "kitty --start-as=fullscreen --title btop sh -c 'btop'"
-  },
-
   "network": {
-    // "interface": "wlp2*", // (Optional) To force the use of this interface
     "format-wifi": "  {signalStrength}%",
     "format-ethernet": "{ipaddr}/{cidr} 󰈀",
     "tooltip-format": "{essid} - {ifname} via {gwaddr} 󰩠",
     "format-linked": "{ifname} (No IP) 󱚵",
     "format-disconnected": "Disconnected 󱘖",
-    "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}",
-    "on-click-right": "~/.config/rofi/bin/network"
-  },
-
-  "bluetooth": {
-    "format": " {status}",
-    "format-disabled": "", // an empty format will hide the module
-    "format-connected": " {num_connections}",
-    "tooltip-format": "{device_alias}",
-    "tooltip-format-connected": " {device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}"
-  },
-
-  "custom/media": {
-    "format": "{icon} {}",
-    "return-type": "json",
-    "max-length": 45,
-    "format-icons": {
-      "spotify": "",
-      "default": "🎜"
-    },
-    "escape": true,
-    "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-    // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-  },
-  "custom/spotify": {
-    "exec-if": "pgrep spotify",
-    "exec": "/usr/bin/python3 ~/.config/waybar/scripts/mediaplayer.py --player spotify",
-    "format": " {}",
-    "return-type": "json",
-    "on-click": "playerctl play-pause",
-    "escape": true,
-    "max-length": 40,
-    "on-click": "playerctl -p spotify play-pause",
-    "on-click-right": "killall spotify",
-    "smooth-scrolling-threshold": 10, // This value was tested using a trackpad, it should be lowered if using a mouse.
-    "on-scroll-up": "playerctl -p spotify next",
-    "on-scroll-down": "playerctl -p spotify previous"
+    "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}"
   }
 }
