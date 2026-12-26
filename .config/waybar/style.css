@@ -1,101 +1,59 @@
-@import "./rose-pine.css";
-
-@define-color transparent-bg rgba(0, 0, 0, 0.75);
+@define-color bar rgba(0, 0, 0, 0.75);
+@define-color text #ededed;
+@define-color muted #909090;
 
 * {
-  border: none;
-  border-radius: 0;
   font-family: "monospace";
-  font-weight: bold;
   font-size: 14px;
   min-height: 0;
+  border: none;
+  border-radius: 0;
 }
 
-window#waybar {
-    background: @transparent-bg;
-    color: @text;
-}
-
-
-tooltip {
-  background: @transparent-bg;
-  border-radius: 10px;
-  border-width: 2px;
-  border-style: solid;
-  border-color: @overlay;
-}
-
-#workspaces button {
-  padding: 4px;
-  color: @muted;
-  border-radius: 10px;
-}
-
-#workspaces button.empty {
-    color: @overlay;
-}
-
-#workspaces button.active, #workspaces button.focused {
-  color: @rose;
-}
-
-#workspaces button.urgent {
-  color: @base;
-  background: @pine;
-}
-
-#workspaces button:hover {
-  background: @highlightLow;
+window#waybar, tooltip {
+  background: @bar;
   color: @text;
 }
 
-#window,
-#clock,
-#battery,
-#pulseaudio,
-#network,
-#workspaces,
-#windowcount {
-  padding: 0px 10px;
-  margin: 3px 0px;
-  border-radius: 10px;
-}
-
 #workspaces {
-  background: @transparent-bg;
-  opacity: 0.4;
-  border-radius: 10px;
-  margin-left: 5px;
-  margin-right: 0px;
-  padding-left: 0px;
-  padding-right: 0px;
+  margin-left: 8px;
 }
 
-#window {
-  padding: 0px 5px;
+#workspaces button {
+  min-width: 26px;
+  padding: 0;
+  background: transparent;
+  color: @text;
+  box-shadow: none;
+  text-shadow: none;
 }
 
-window#waybar.empty #window {
-    opacity: 0;
+#workspaces button.empty,
+#network.disconnected,
+#pulseaudio.muted {
+  color: @muted;
 }
 
-#windowcount {
-    padding: 0px 2px;
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
-#clock {
-  color: @gold;
-  margin-right: 5px;
+#workspaces button.active {
+  color: white;
+  font-weight: bold;
+  box-shadow: inset 0 -2px white;
 }
 
-#network {
-  color: @love;
+#workspaces button.urgent,
+#battery.critical:not(.charging):not(.plugged) {
+  background: @text;
+  color: black;
 }
 
-#pulseaudio {
-  color: @iris;
+#network, #pulseaudio, #battery {
+  padding: 0 10px;
 }
 
-#battery {
-  color: @foam;
+.modules-right {
+  margin-right: 6px;
 }

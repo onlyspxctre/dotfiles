@@ -1,84 +1,53 @@
 {
   "layer": "top",
-  "position": "top",
-  "mode": "dock",
-  "exclusive": true,
-  "passthrough": false,
-  "gtk-layer-shell": true,
-  "spacing": 4,
-  "ipc": true,
-  "modules-left": ["hyprland/workspaces", "hyprland/windowcount"],
-  "modules-center": ["hyprland/window"],
-  "modules-right": ["network", "battery", "pulseaudio", "clock"],
+  "height": 30,
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["network", "pulseaudio", "battery"],
 
-  "hyprland/window": {
-    "format": "{}",
-    "icon": true,
-    "icon-size": 16,
-    "max-length": 80
-  },
-  "hyprland/windowcount": {
-    "format": "[{}]"
-  },
   "hyprland/workspaces": {
+    "format": "{name}",
     "on-click": "activate",
-    "format": "{icon}",
-    "format-icons": {
-      "1": "1",
-      "2": "2",
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "8": "8",
-      "9": "9",
-      "10": "0"
-    },
-    "persistent-workspaces": {
-        "*": [1, 2, 3, 4, 5]
-    },
+    "persistent-workspaces": { "*": [1, 2, 3, 4, 5] },
     "show-special": true
   },
 
-  "battery": {
-    "states": {
-      "good": 95,
-      "warning": 30,
-      "critical": 20
-    },
-    "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
-    "format-alt": "{time} {icon}",
-    "format-icons": ["", "", "", "", "", "", "", "", "", "", ""]
-  },
-
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "tooltip": false,
-    "format-muted": " Muted",
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-click-right": "pavucontrol",
-    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", ""]
-    }
+  "clock": {
+    "format": "<b>{0:%H:%M}</b>",
+    "tooltip-format": "{:%A, %B %d, %Y}"
   },
 
   "network": {
-    "format-wifi": "  {signalStrength}%",
-    "format-ethernet": "{ipaddr}/{cidr} 󰈀",
-    "tooltip-format": "{essid} - {ifname} via {gwaddr} 󰩠",
-    "format-linked": "{ifname} (No IP) 󱚵",
-    "format-disconnected": "Disconnected 󱘖",
-    "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}"
+    "format-wifi": "<span size='135%'></span>",
+    "format-ethernet": "<span size='135%'>󰈀</span>",
+    "format-linked": "<span size='135%'>󰈀</span>  –",
+    "format-disconnected": "<span size='135%'>󰤭</span>",
+    "format-alt": "{ifname}  {ipaddr}",
+    "tooltip-format-wifi": "{essid}  ·  {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}  ·  {ipaddr}/{cidr}"
+  },
+
+  "pulseaudio": {
+    "format": "<span size='135%'>{icon}</span>  {volume}%",
+    "format-muted": "<span size='135%'>󰖁</span>  —",
+    "format-icons": {
+      "headphone": "",
+      "headset": "",
+      "hands-free": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+
+  "battery": {
+    "states": { "critical": 15 },
+    "format": "<span size='135%'>{icon}</span>  {capacity}%",
+    "format-charging": "<span size='135%'>󰂄</span>  {capacity}%",
+    "format-plugged": "<span size='135%'></span>  {capacity}%",
+    "format-alt": "<span size='135%'>{icon}</span>  {time}",
+    "format-icons": ["", "", "", "", ""]
   }
 }
