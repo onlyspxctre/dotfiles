@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "system",
   "packages": [
     "npm:pi-provider-kiro",
@@ -12,7 +12,7 @@
   "enableInstallTelemetry": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.2"
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.24.1"
   },
   "defaultTools": [
     "+codemode"
@@ -22,5 +22,6 @@
     "provider": {
       "maxRetries": 0
     }
-  }
+  },
+  "radiusIntroShown": true
 }
