@@ -1,14 +1,12 @@
 If:
   PathMatch: .*\.h
-  CompileFlags:
-    Add: [-xc, -xc-header, ]
-  
+CompileFlags:
+  Add: [-xc-header]
+
 ---
 
 CompileFlags:
   Add:
-    - -I/usr/local/include/**
-    - -I/usr/include/**
     - -Wall
     - -Wextra
     - -Wconversion
@@ -18,5 +16,6 @@ Index:
   Background: Skip
 
 Diagnostics:
-  Suppress: ["pp_including_mainfile_in_preamble", 
-"misc-definitions-in-headers"]
+  Suppress:
+    - pp_including_mainfile_in_preamble
+    - misc-definitions-in-headers
