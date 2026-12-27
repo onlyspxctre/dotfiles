@@ -1,0 +1,8 @@
+#!/bin/sh
+
+if command -v pi-bolt /dev/null 2>&1; then
+    exec pi-bolt
+else
+    exec pi
+fi
+
