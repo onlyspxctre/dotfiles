@@ -13,9 +13,16 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
+-- Keep Slurp's overlay out of screenshots by disabling its exit animation.
+hl.layer_rule({
+    match = { namespace = "^selection$" },
+    no_anim = true,
+})
+
 hl.window_rule({
     match = {
-        title = "^(Picture-in-Picture)$",
+        -- Firefox uses hyphens; Chromium can use spaces.
+        title = "(?i)^picture[- ]in[- ]picture$",
     },
     float = true,
     pin = true,
